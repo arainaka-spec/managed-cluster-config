@@ -131,6 +131,38 @@ tests:
         alertname: NonSystemChangeValidatingWebhookConfigurationsNotificationSRE
         exp_alerts: []
 
+  - name: NonRedHatAccessCoreSecretsNotificationSRE counter goes from 0 to 1
+    interval: 1m
+    input_series:
+      - series: 'splunkforwarder_audit_filter_exposed_splunk_event_total{alert="NonRedHatAccessCoreSecrets"}'
+        values: '0x9 1x30'
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: NonRedHatAccessCoreSecretsNotificationSRE
+        exp_alerts: []
+      - eval_time: 11m
+        alertname: NonRedHatAccessCoreSecretsNotificationSRE
+        exp_alerts:
+          - exp_labels:
+              severity: Info
+              namespace: audit-exporter
+              send_managed_notification: "true"
+              managed_notification_template: NonRedHatAccessCoreSecrets
+      # Counter is unchanged for more than 5m after the increase.
+      - eval_time: 20m
+        alertname: NonRedHatAccessCoreSecretsNotificationSRE
+        exp_alerts: []
+
+  - name: NonRedHatAccessCoreSecretsNotificationSRE ignores other filter alerts
+    interval: 1m
+    input_series:
+      - series: 'splunkforwarder_audit_filter_exposed_splunk_event_total{alert="SomethingElse"}'
+        values: '0x9 1x30'
+    alert_rule_test:
+      - eval_time: 11m
+        alertname: NonRedHatAccessCoreSecretsNotificationSRE
+        exp_alerts: []
+
   - name: WorkerNodeFileDescriptorLimitSRE
     interval: 1m
     input_series:

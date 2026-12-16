@@ -43,6 +43,13 @@ spec:
       severity: Low
       summary: "Platform protections removed by non-Red Hat user"
       logType: Cluster Security
+    - activeBody: |-
+        A user on your system has accessed or modified a platform component, which is the responsibility of Red Hat SRE. Tampering with platform components can endanger SLAs. Please refer to https://docs.redhat.com/en/documentation/openshift_dedicated/4/html/introduction_to_openshift_dedicated/policies-and-service-definition#policy-responsibility-matrix.
+      name: NonRedHatAccessCoreSecrets # https://redhat.atlassian.net/browse/MCS-1505
+      resendWait: 1
+      severity: Moderate
+      summary: "Platform component accessed by non-Red Hat SRE user"
+      logType: Cluster Security
     - activeBody: Your cluster requires you to take action. The kernel file descriptor
         limit for a worker node is currently at or above 90% and is predicted to be
         fully exhausted soon. This will prevent applications on the node from opening
